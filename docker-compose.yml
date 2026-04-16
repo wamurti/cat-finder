@@ -1,0 +1,10 @@
+services:
+  cat-finder:
+    build: .
+    environment:
+      - DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL}
+      - LAN_ID=${LAN_ID:-11}
+      - DB_PATH=/data/cats.db
+      - BORN_AFTER=${BORN_AFTER:-2026-04-01}
+    volumes:
+      - ./data:/data
